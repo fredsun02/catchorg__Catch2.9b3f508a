@@ -97,12 +97,12 @@ def verify_convenience_header(folder):
         header_name = 'catch_{}_all.hpp'.format('_'.join(path_pieces))
 
     # 1) Does it exist?
-    full_path = path + '/' + header_name
+    full_path = path + header_name
     if not os.path.isfile(full_path):
         errors_found = True
         print('Missing convenience header: {}'.format(full_path))
         return
-    file_incs = includes_from_file(path + '/' + header_name)
+    file_incs = includes_from_file(path + header_name)
     # 2) Are the includes are sorted?
     if sorted(file_incs) != file_incs:
         errors_found = True
