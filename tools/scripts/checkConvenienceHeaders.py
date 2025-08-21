@@ -92,9 +92,9 @@ def verify_convenience_header(folder):
     path_pieces = stripped_path.split('/')
 
     if path == source_path:
-        header_name = 'catch_all.hpp'
-    else:
         header_name = 'catch_{}_all.hpp'.format('_'.join(path_pieces))
+    else:
+        header_name = 'catch_all.hpp'
 
     # 1) Does it exist?
     full_path = path + '/' + header_name
