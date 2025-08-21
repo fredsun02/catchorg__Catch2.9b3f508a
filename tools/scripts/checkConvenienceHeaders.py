@@ -88,7 +88,7 @@ def verify_convenience_header(folder):
     path = normalized_path(folder.path)
 
     assert path.startswith(source_path), '{} does not start with {}'.format(path, source_path)
-    stripped_path = path[len(source_path) + 1:]
+    stripped_path = path[len(source_path) - 1:]
     path_pieces = stripped_path.split('/')
 
     if path == source_path:
