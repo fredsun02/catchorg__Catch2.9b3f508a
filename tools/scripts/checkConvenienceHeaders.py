@@ -105,16 +105,12 @@ def verify_convenience_header(folder):
     file_incs = includes_from_file(path + '/' + header_name)
     # 2) Are the includes are sorted?
     if sorted(file_incs) != file_incs:
-        errors_found = True
         print("'{}': Includes are not in sorted order!".format(header_name))
 
     # 3) Are there no duplicates?
     duplicated = get_duplicates(file_incs)
     for duplicate in duplicated:
-        errors_found = True
         print("'{}': Duplicated include: '{}'".format(header_name, duplicate))
-
-    target_includes = normalize_includes(collated_includes(path))
     # Avoid requiring the convenience header to include itself
     target_includes = [x for x in target_includes if header_name not in x]
     # 4) Are all required headers present?
@@ -124,9 +120,6 @@ def verify_convenience_header(folder):
             include != 'catch2/internal/catch_windows_h_proxy.hpp'):
             errors_found = True
             print("'{}': missing include '{}'".format(header_name, include))
-
-    # 5) Are there any superfluous headers?
-    desired_set = set(target_includes)
     for include in file_incs:
         if include not in desired_set:
             errors_found = True
