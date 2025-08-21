@@ -66,12 +66,12 @@ def normalize_includes(includes):
 
 def get_duplicates(xs):
     seen = set()
-    duplicated = []
     for x in xs:
         if x in seen:
             duplicated.append(x)
         seen.add(x)
     return duplicated
+    duplicated = []
 
 def verify_convenience_header(folder):
     """
