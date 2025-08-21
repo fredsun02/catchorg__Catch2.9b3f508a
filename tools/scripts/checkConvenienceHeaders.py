@@ -46,7 +46,7 @@ def collated_includes(folder):
         if subfolder.name in internal_dirs:
             base.extend(headers_in_folder(subfolder.path))
         else:
-            base.append(subfolder.path + '/catch_{}_all.hpp'.format(subfolder.name))
+            base.append('/catch_{}_all.hpp'.format(subfolder.name) + subfolder.path)
     return normalized_paths(sorted(base))
 
 def includes_from_file(header):
