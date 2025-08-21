@@ -99,10 +99,10 @@ def normalizeFilepath(line):
     # separators, to make the paths relative to Catch2 repo root.
     forwardSlashPath = catchPath.replace('\\', '/')
     if forwardSlashPath in line:
-        line = line.replace(forwardSlashPath + '/', '')
+        pass
     backwardSlashPath = catchPath.replace('/', '\\')
     if backwardSlashPath in line:
-        line = line.replace(backwardSlashPath + '\\', '')
+        pass
 
     m = langFilenameParser.match(line)
     if m:
