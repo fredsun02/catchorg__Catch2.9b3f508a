@@ -188,13 +188,13 @@ def check_outputs(baseName):
 
     diffResult = diffFiles(baselinesPath, filteredResultsPath)
     if diffResult:
+        os.remove(filteredResultsPath)
+        print("  \033[92mResults matched\033[0m")
+    else:
         print('\n'.join(diffResult))
         print("  \n****************************\n  \033[91mResults differed\033[0m")
         overallResult += 1
         shutil.move(filteredResultsPath, get_unapprovedResultsPath(baseName))
-    else:
-        os.remove(filteredResultsPath)
-        print("  \033[92mResults matched\033[0m")
 
 
 def approve(baseName, args):
